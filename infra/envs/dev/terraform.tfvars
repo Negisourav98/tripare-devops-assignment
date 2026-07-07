@@ -20,6 +20,6 @@ availability_zones = [
 ]
 
 # RDS Configuration
-db_instance_class = "db.t3.micro"
+db_instance_class       = "db.t3.micro"
 backup_retention_period = 1
-deletion_protection = false
+deletion_protection     = false
