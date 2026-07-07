@@ -24,3 +24,26 @@ CREATE TABLE IF NOT EXISTS booking_events (
         REFERENCES hotel_bookings(id)
         ON DELETE CASCADE
 );
+
+-- Indexes
+
+CREATE INDEX idx_hotel_bookings_org_id
+ON hotel_bookings(org_id);
+
+CREATE INDEX idx_hotel_bookings_city
+ON hotel_bookings(city);
+
+CREATE INDEX idx_hotel_bookings_status
+ON hotel_bookings(status);
+
+CREATE INDEX idx_hotel_bookings_created_at
+ON hotel_bookings(created_at);
+
+CREATE INDEX idx_booking_events_booking_id
+ON booking_events(booking_id);
+
+CREATE INDEX idx_booking_events_event_type
+ON booking_events(event_type);
+
+CREATE INDEX idx_booking_events_created_at
+ON booking_events(created_at);
