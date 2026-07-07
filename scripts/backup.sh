@@ -1,0 +1,19 @@
+#!/bin/bash
+
+set -e
+
+BACKUP_DIR="backups"
+TIMESTAMP=$(date +"%Y%m%d_%H%M%S")
+BACKUP_FILE="$BACKUP_DIR/hotel_db_$TIMESTAMP.sql"
+
+mkdir -p "$BACKUP_DIR"
+
+echo "Creating database backup..."
+
+docker exec hotel-postgres pg_dump \
+    -U postgres \
+    hotel_db > "$BACKUP_FILE"
+
+echo "Backup completed successfully."
+
+echo "Backup saved at: $BACKUP_FILE"
