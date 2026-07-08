@@ -263,6 +263,20 @@ for both:
 
 ---
 
+## GitHub Actions
+
+The workflow performs:
+
+- Terraform Init
+- Terraform Validate
+- Terraform Format Check
+- Terraform Plan
+
+> **Note:** The `terraform plan` step requires AWS credentials. Configure the following GitHub Secrets to enable planning in CI:
+
+- AWS_ACCESS_KEY_ID
+- AWS_SECRET_ACCESS_KEY
+- AWS_DEFAULT_REGION
 
 ## Assumptions
 
